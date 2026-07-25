@@ -60,13 +60,12 @@ scene.add(dirLight);
 // Load Map (Tree2.glb)
 let mapMeshes = [];
 const loader = new GLTFLoader();
+
+// ✅ แก้ไขตรงนี้: เปลี่ยนจาก './Tree2.glb' เป็น '/Tree2.glb' เพื่อให้อ่านไฟล์จาก public/
 loader.load(
-    './Tree2.glb',
+    '/Tree2.glb',
     (gltf) => {
         const model = gltf.scene;
-        
-        // Center and scale the model if necessary
-        // model.scale.set(1, 1, 1);
         
         // Enable shadows and collect meshes for raycasting collision
         model.traverse((child) => {
@@ -179,8 +178,6 @@ function animate() {
 
         // Floor Collision using Raycaster
         raycaster.ray.origin.copy(controls.getObject().position);
-        raycaster.ray.origin.y -= playerHeight; // Start ray from player's feet level? Actually start from center and go down.
-        // Wait, camera is at the top. Let's start from camera position.
         raycaster.ray.origin.y = controls.getObject().position.y;
         
         const intersections = raycaster.intersectObjects(mapMeshes, false);
